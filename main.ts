@@ -171,29 +171,14 @@ if(c.e)return c;
 return c?e(a[1]):a.length==3?e(a[2]):false},
 VLOOKUP:a=>{
 const r=S(a,3,4);
-if(r.e)return r;
-const[q,v]=r;
-const col=W(N(e(a[2])));
-if(col.e)return col;
-const ap=a.length==4?B(e(a[3])):true;
-if(ap.e)return ap;
-if(col<1|col>q[2]-q[0]+1)return col<1?e0:e3;
-const k=L(v,Q([q[0],q[1],q[0],q[3]]),ap?1:0);
-if(k<0)return e2;
+if(r.e)return r;const[q,v]=r;const col=W(N(e(a[2])));
+if(col.e)return col;const ap=a.length==4?B(e(a[3])):true;
+if(ap.e)return ap;if(col<1|col>q[2]-q[0]+1)return col<1?e0:e3;const k=L(v,Q([q[0],q[1],q[0],q[3]]),ap?1:0);if(k<0)return e2;
 return g(q[0]+col-1,q[1]+k)},
 INDEX:a=>{
-if(u(a,2,3))return e0;
-const q=l(a[0]);
-if(!q)return e0;
-let row=W(N(e(a[1])));
-if(row.e)return row;
-let col=1;
-if(a.length==3){
-col=W(N(e(a[2])));
-if(col.e)return col}
-else if(q[1]==q[3]&q[2]>q[0]){
-col=row;
-row=1}
+if(u(a,2,3))return e0;const q=l(a[0]);if(!q)return e0;let row=W(N(e(a[1])));
+if(row.e)return row;let col=1;if(a.length==3){col=W(N(e(a[2])));if(col.e)return col}
+else if(q[1]==q[3]&q[2]>q[0]){col=row;row=1}
 if(row<1|col<1|row>q[3]-q[1]+1|col>q[2]-q[0]+1)return row<1|col<1?e0:e3;
 return g(q[0]+col-1,q[1]+row-1)},
 MATCH:a=>{
@@ -236,17 +221,10 @@ YEAR:a=>D(a,0),
 MONTH:a=>D(a,1),
 DAY:a=>D(a,2)};
 const e=n=>{
-const k=n[0];
-if(!k)return n[1];
-if(k==2)return n[1]==n[3]&n[2]==n[4]?g(n[1],n[2]):e0;
-if(k==5|k==7){
-const x=N(e(n[k==7?1:2]));
-return k==5?(x.e?x:-x||0):x.e?x:x/100}
-if(k==6)return n[1]?n[1](n[2]):e5;
-const o=n[1],a=e(n[2]),b=e(n[3]);
-if(o=='&'){
-const s=T(a),t=T(b);
-return s.e?s:t.e?t:s+t}
+const k=n[0];if(!k)return n[1];if(k==2)return n[1]==n[3]&n[2]==n[4]?g(n[1],n[2]):e0;
+if(k==5|k==7){const x=N(e(n[k==7?1:2]));return k==5?(x.e?x:-x||0):x.e?x:x/100}
+if(k==6)return n[1]?n[1](n[2]):e5;const o=n[1],a=e(n[2]),b=e(n[3]);
+if(o=='&'){const s=T(a),t=T(b);return s.e?s:t.e?t:s+t}
 if('=<>'.includes(o[0])){
 if(X(a))return a;
 if(X(b))return b;
